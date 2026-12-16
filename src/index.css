@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #2a0512;
+  color: #fff1f4;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(255, 90, 140, 0.55); color: #fff; }
+
+:focus-visible { outline: 2px solid #ffc2d6; outline-offset: 3px; border-radius: 12px; }
+
+@layer components {
+  .glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.04));
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 170, 200, 0.3);
+    box-shadow: 0 12px 40px rgba(20, 0, 10, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  .glow-hover { transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.4s ease; }
+  .glow-hover:hover {
+    border-color: rgba(255, 130, 170, 0.85);
+    box-shadow: 0 0 0 1px rgba(255, 130, 170, 0.45), 0 0 44px rgba(255, 60, 120, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transform: translateY(-4px);
+  }
+  .gold-text {
+    background: linear-gradient(180deg, #fff2cf 0%, #f0c36d 55%, #c8903a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .rose-text {
+    background: linear-gradient(180deg, #ffffff 0%, #ffd6e3 55%, #ff9ebb 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .petal {
+    border-radius: 150% 0 150% 0;
+    background: radial-gradient(circle at 30% 30%, #ff9db8, #d81b60 70%);
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
